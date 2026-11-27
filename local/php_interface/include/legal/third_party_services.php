@@ -15,55 +15,85 @@ function gnkmedLegalThirdPartyServices(): array
     return [
         [
             'label' => 'сервисы ООО «Яндекс»',
-            'operator' => 'ООО «Яндекс» (ИНН 7736207543)',
-            'urls' => [
-                ['href' => 'https://mc.yandex.ru/', 'text' => 'https://mc.yandex.ru/'],
-                ['href' => 'https://api-maps.yandex.ru/', 'text' => 'https://api-maps.yandex.ru/'],
-                ['href' => 'https://yastatic.net/', 'text' => 'https://yastatic.net/'],
+            'name' => 'ООО «Яндекс»',
+            'inn' => '7736207543',
+            'blocks' => [
+                [
+                    'urls' => [
+                        'https://mc.yandex.ru/',
+                    ],
+                    'text' => 'сервис Яндекс.Метрики; используется для сбора и анализа статистики посещений, действий пользователей и достижения целей',
+                ],
+                [
+                    'urls' => [
+                        'https://api-maps.yandex.ru/',
+                        'https://yastatic.net/',
+                    ],
+                    'text' => 'сервисы Яндекс.Карт и служебный CDN Яндекса; используются при оформлении заказа, выборе пунктов выдачи и в личном кабинете',
+                ],
             ],
-            'purpose' => 'Яндекс.Метрика — сбор и анализ статистики посещений, действий пользователей и достижения целей; Яндекс.Карты — отображение пунктов выдачи и доставки при оформлении заказа; yastatic.net — служебный CDN скриптов и ресурсов Яндекса (в т.ч. в личном кабинете и при оформлении заказа)',
-            'processor_note' => 'Яндекс.Метрика, Яндекс.Карты, CDN yastatic.net',
         ],
         [
             'label' => 'сервис Roistat',
-            'operator' => 'ООО «Бизнес-аналитика» (ИНН 7709973919)',
-            'urls' => [
-                ['href' => 'https://cloud.roistat.com/', 'text' => 'https://cloud.roistat.com/'],
-                ['href' => 'https://cllctr.roistat.com/', 'text' => 'https://cllctr.roistat.com/'],
-                ['href' => 'https://roistat.com/', 'text' => 'https://roistat.com/'],
+            'name' => 'ООО «Бизнес-аналитика» (Roistat)',
+            'inn' => '7709973919',
+            'blocks' => [
+                [
+                    'urls' => [
+                        'https://cloud.roistat.com/',
+                        'https://cllctr.roistat.com/',
+                        'https://roistat.com/',
+                    ],
+                    'text' => 'сервис Roistat; используется для сквозной аналитики, отслеживания обращений и источников трафика',
+                ],
             ],
-            'purpose' => 'используется для сквозной аналитики, отслеживания обращений и источников трафика',
-            'processor_note' => 'сквозная аналитика и учёт обращений',
         ],
         [
             'label' => 'платформа 1С-Битрикс',
-            'operator' => 'ООО «1С-Битрикс»',
-            'urls' => [
-                ['href' => 'https://bitrix.info/', 'text' => 'https://bitrix.info/'],
-                ['href' => 'https://www.1c-bitrix.ru/', 'text' => 'https://www.1c-bitrix.ru/'],
+            'name' => 'ООО «1С-Битрикс»',
+            'inn' => '7717586110',
+            'blocks' => [
+                [
+                    'urls' => [
+                        'https://www.1c-bitrix.ru/',
+                        'https://bitrix.info/',
+                    ],
+                    'text' => 'платформа 1С-Битрикс; обеспечивает работу Сайта, корзины, личного кабинета и оформления заказов',
+                ],
             ],
-            'purpose' => 'обеспечивает работу Сайта, корзины, личного кабинета и оформления заказов; техническая аналитика платформы (bitrix.info)',
-            'processor_note' => 'платформа сайта, корзина, личный кабинет, оформление заказов',
         ],
         [
-            'label' => 'агентство «Прайм»',
-            'operator' => 'агентство «Прайм»',
-            'urls' => [
-                ['href' => 'https://prime-ltd.su/', 'text' => 'https://prime-ltd.su/'],
+            'label' => 'ООО «Прайм»',
+            'name' => 'ООО «Прайм»',
+            'inn' => '3665107119',
+            'blocks' => [
+                [
+                    'urls' => [
+                        'https://prime-ltd.su/',
+                    ],
+                    'text' => 'SEO-сопровождение, техническая поддержка сайта, обезличенная аналитика посещаемости',
+                ],
             ],
-            'purpose' => 'SEO-сопровождение, обезличенная аналитика посещаемости',
-            'processor_note' => 'SEO-сопровождение, обезличенная аналитика',
         ],
     ];
+}
+
+function gnkmedLegalFormatServiceName(array $service): string
+{
+    $name = htmlspecialcharsbx($service['name']);
+    if (!empty($service['inn'])) {
+        $name .= ' (ИНН ' . htmlspecialcharsbx($service['inn']) . ')';
+    }
+
+    return $name;
 }
 
 function gnkmedLegalFormatThirdPartyUrlLinks(array $urls): string
 {
     $parts = [];
     foreach ($urls as $url) {
-        $href = htmlspecialcharsbx($url['href']);
-        $text = htmlspecialcharsbx($url['text']);
-        $parts[] = '<a href="' . $href . '" target="_blank" rel="noopener">' . $text . '</a>';
+        $href = htmlspecialcharsbx($url);
+        $parts[] = '<a href="' . $href . '" target="_blank" rel="noopener">' . $href . '</a>';
     }
 
     return implode(', ', $parts);
@@ -73,23 +103,19 @@ function gnkmedLegalRenderThirdPartyUrlList(): void
 {
     echo '<ul class="legal-doc__third-party-list">';
     foreach (gnkmedLegalThirdPartyServices() as $service) {
-        echo '<li>' . gnkmedLegalFormatThirdPartyUrlLinks($service['urls'])
-            . ' — ' . htmlspecialcharsbx($service['label'])
-            . '; ' . $service['purpose'] . '.</li>';
+        $company = gnkmedLegalFormatServiceName($service);
+        foreach ($service['blocks'] as $block) {
+            echo '<li>' . $company
+                . ' — ' . gnkmedLegalFormatThirdPartyUrlLinks($block['urls'])
+                . ' — ' . htmlspecialcharsbx($block['text']) . ';</li>';
+        }
     }
     echo '</ul>';
 }
 
 function gnkmedLegalRenderThirdPartyProcessorsList(): void
 {
-    echo '<ul class="legal-doc__third-party-list">';
-    foreach (gnkmedLegalThirdPartyServices() as $service) {
-        $operator = htmlspecialcharsbx($service['operator']);
-        $note = htmlspecialcharsbx($service['processor_note']);
-        $urls = gnkmedLegalFormatThirdPartyUrlLinks($service['urls']);
-        echo '<li>' . $operator . ' (' . $note . ') — ' . $urls . ';</li>';
-    }
-    echo '</ul>';
+    gnkmedLegalRenderThirdPartyUrlList();
 }
 
 function gnkmedLegalThirdPartyServicesSummary(): string
