@@ -10,7 +10,8 @@ Bitrix-интернет-магазин гинекологического мед
 |---|---|
 | GitHub | https://github.com/bziksv/gnkmed |
 | **Git root** | `gnkmed.ru/` (= корень сайта на prod) |
-| Prod IP | `45.90.35.63` (SSH: `almamed`) |
+| Prod IP | `37.46.134.70` (SSH: `root@37.46.134.70`, хост `s4.prime-ltd.su`) |
+| Прежний прод | `45.90.35.63` (SSH: `almamed`) — выведен из роли прода |
 | Prod path | `/var/www/gnkmed.ru/data/www/gnkmed.ru` |
 | Домен | https://gnkmed.ru |
 | Локально | http://127.0.0.1:8095/ |

@@ -5,7 +5,7 @@ SITE_ROOT="$(pwd)"
 PROD_PATH=/var/www/gnkmed.ru/data/www/gnkmed.ru
 # Bare repo OUTSIDE docroot — never keep .git under www/
 DEPLOY_GIT=/var/www/gnkmed.ru/data/deploy/gnkmed.git
-HOST=almamed
+HOST=root@37.46.134.70
 PROD_USER=gnkmed.ru
 REMOTE=origin
 BRANCH=main
