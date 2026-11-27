@@ -26,7 +26,7 @@ function gnkmedLegalThirdPartyServices(): array
         ],
         [
             'label' => 'сервис Roistat',
-            'operator' => 'ООО «Бизнес-аналитика» (Roistat)',
+            'operator' => 'ООО «Бизнес-аналитика» (ИНН 7709973919)',
             'urls' => [
                 ['href' => 'https://cloud.roistat.com/', 'text' => 'https://cloud.roistat.com/'],
                 ['href' => 'https://cllctr.roistat.com/', 'text' => 'https://cllctr.roistat.com/'],
