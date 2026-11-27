@@ -2,11 +2,11 @@
 set -e
 cd "$(dirname "$0")/.."
 SITE_ROOT="$(pwd)"
-PROD_PATH=/var/www/gnkmed.ru/data/www/gnkmed.ru
+PROD_PATH=/var/www/gnkmed_ru_usr/data/www/gnkmed.ru
 # Bare repo OUTSIDE docroot — never keep .git under www/
-DEPLOY_GIT=/var/www/gnkmed.ru/data/deploy/gnkmed.git
+DEPLOY_GIT=/var/www/gnkmed_ru_usr/data/deploy/gnkmed.git
 HOST=root@37.46.134.70
-PROD_USER=gnkmed.ru
+PROD_USER=gnkmed_ru_usr
 REMOTE=origin
 BRANCH=main
 

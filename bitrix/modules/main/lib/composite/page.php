@@ -442,7 +442,6 @@ class Page
 			}
 
 			$this->canCache = false;
-
 			Debug\Logger::log(array(
 				"TYPE" => Debug\Logger::TYPE_COMPONENT_VOTING,
 				"MESSAGE" => $context

@@ -12,7 +12,7 @@ Bitrix-интернет-магазин гинекологического мед
 | **Git root** | `gnkmed.ru/` (= корень сайта на prod) |
 | Prod IP | `37.46.134.70` (SSH: `root@37.46.134.70`, хост `s4.prime-ltd.su`) |
 | Прежний прод | `45.90.35.63` (SSH: `almamed`) — выведен из роли прода |
-| Prod path | `/var/www/gnkmed.ru/data/www/gnkmed.ru` |
+| Prod path | `/var/www/gnkmed_ru_usr/data/www/gnkmed.ru` |
 | Домен | https://gnkmed.ru |
 | Локально | http://127.0.0.1:8095/ |
 
@@ -97,7 +97,7 @@ Soft-режим: php-fpm `ondemand`, max 4 workers, **512M** RAM.
 1. Обычно: `git commit` + `git push origin main`.
 2. Когда попросили выкатить: `./scripts/deploy-prod.sh` (fetch → checkout в docroot).
 
-Репозиторий на сервере: **`/var/www/gnkmed.ru/data/deploy/gnkmed.git`** (bare, вне web-root).  
+Репозиторий на сервере: **`/var/www/gnkmed_ru_usr/data/deploy/gnkmed.git`** (bare, вне web-root).  
 В docroot **нет** `.git` (иначе паки от каждого fetch раздувают диск и `.git` светится в интернет).
 
 ```bash
