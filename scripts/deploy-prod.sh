@@ -22,6 +22,9 @@ ssh "$HOST" "set -e
   REMOTE='$REMOTE'
   PROD_USER='$PROD_USER'
 
+  # Repo is owned by PROD_USER (chown below); root's git needs it trusted explicitly
+  export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=\"\$DEPLOY_GIT\"
+
   mkdir -p \"\$(dirname \"\$DEPLOY_GIT\")\"
 
   if [ ! -d \"\$DEPLOY_GIT\" ]; then
