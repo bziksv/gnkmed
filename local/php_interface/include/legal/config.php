@@ -5,10 +5,10 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 
 return [
     'urls' => [
-        'policy' => '/politika-obrabotki-pd/',
-        'consent' => '/soglasie-pd/',
-        'cookie' => '/politika-cookie/',
-        'recommendation' => '/rekomendatelnye-tehnologii/',
+        'policy' => '/upload/politics.png',
+        'consent' => '/upload/pdn-consent.png',
+        'cookie' => '/upload/cookies.png',
+        'recommendation' => '/upload/rules-recomendation.png',
     ],
     'operator' => [
         'short' => 'ООО «ВИЛМЕД»',
