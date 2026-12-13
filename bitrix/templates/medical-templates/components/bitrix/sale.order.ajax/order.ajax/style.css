@@ -1288,11 +1288,17 @@ span.bx-authform-starrequired{
     align-items: center;
     gap: 10px;
 }
-.bx-captcha-row .bx-captcha,
-.oftal-order-captcha-row img{
+.bx-captcha-row .bx-captcha{
     margin: 0;
     flex: 0 0 auto;
+}
+.bx-captcha-row .bx-captcha img,
+.oftal-order-captcha-row img{
     display: block;
+    flex: 0 0 auto;
+    width: 200px;
+    height: 48px;
+    box-sizing: border-box;
     border: 1px solid #CCD5DB;
     background: #fff;
 }
@@ -1300,6 +1306,11 @@ span.bx-authform-starrequired{
 .oftal-order-captcha-row .form-control{
     flex: 1 1 auto;
     min-width: 0;
+}
+.bx-captcha-row .bx-authform-input-container input[type="text"],
+.oftal-order-captcha-row input.form-control{
+    height: 48px;
+    box-sizing: border-box;
 }
 
 .bx-authform-link-container,

@@ -91,6 +91,9 @@ span.bx-authform-starrequired{
 }
 .bx-captcha-row .bx-captcha img{
 	display: block;
+	width: 200px;
+	height: 48px;
+	box-sizing: border-box;
 	border: 1px solid #CCD5DB;
 	background: #fff;
 }

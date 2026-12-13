@@ -80,6 +80,9 @@
 .mf-captcha img{
     display: block;
     flex: 0 0 auto;
+    width: 200px;
+    height: 48px;
+    box-sizing: border-box;
     border: 1px solid #E5E5E5;
     background: #fff;
 }
@@ -88,5 +91,7 @@
     flex: 1 1 auto;
     min-width: 0;
     width: auto;
+    height: 48px;
+    box-sizing: border-box;
 }
 
