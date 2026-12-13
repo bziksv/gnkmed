@@ -5,7 +5,7 @@ SITE_ROOT="$(pwd)"
 PROD_PATH=/var/www/gnkmed_ru_usr/data/www/gnkmed.ru
 # Bare repo OUTSIDE docroot — never keep .git under www/
 DEPLOY_GIT=/var/www/gnkmed_ru_usr/data/deploy/gnkmed.git
-HOST=root@37.46.134.70
+HOST=gnkmed-new
 PROD_USER=gnkmed_ru_usr
 REMOTE=origin
 BRANCH=main
@@ -61,6 +61,8 @@ ssh "$HOST" "set -e
 "
 
 echo "==> Verify"
-/usr/bin/curl -sS -o /dev/null -w 'home %{http_code}\n' --max-time 20 https://gnkmed.ru/
-/usr/bin/curl -sS -o /dev/null -w 'git_head %{http_code}\n' --max-time 10 https://gnkmed.ru/.git/HEAD || true
+# Site IP on s2 (DNS may still point at the previous server)
+VERIFY_IP=153.76.173.96
+/usr/bin/curl -sS -o /dev/null -w 'home %{http_code}\n' --max-time 20 --resolve "gnkmed.ru:443:${VERIFY_IP}" "https://gnkmed.ru/"
+/usr/bin/curl -sS -o /dev/null -w 'git_head %{http_code}\n' --max-time 10 -L --max-redirs 3 --resolve "gnkmed.ru:443:${VERIFY_IP}" "https://gnkmed.ru/.git/HEAD" || true
 echo "==> Done"

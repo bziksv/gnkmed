@@ -10,8 +10,10 @@ Bitrix-интернет-магазин гинекологического мед
 |---|---|
 | GitHub | https://github.com/bziksv/gnkmed |
 | **Git root** | `gnkmed.ru/` (= корень сайта на prod) |
-| Prod IP | `37.46.134.70` (SSH: `root@37.46.134.70`, хост `s4.prime-ltd.su`) |
-| Прежний прод | `45.90.35.63` (SSH: `almamed`) — выведен из роли прода |
+| Prod SSH | `gnkmed-new` → `root@217.28.220.186` (хост `s2.prime-ltd.su`, jump `almamed`) |
+| Site IP | `153.76.173.96` |
+| Прежний прод | `37.46.134.70` (`s4.prime-ltd.su`) |
+| Ещё ранее | `45.90.35.63` (SSH: `almamed`) |
 | Prod path | `/var/www/gnkmed_ru_usr/data/www/gnkmed.ru` |
 | Домен | https://gnkmed.ru |
 | Локально | http://127.0.0.1:8095/ |
@@ -49,8 +51,8 @@ gnkmed/                        # workspace (Mac)
 | Параметр | Значение |
 |----------|----------|
 | Host | `localhost` |
-| Database | `gnkmed_ru_db` |
-| User | `gnkmed_ru_usr` |
+| Database | `gnkmed_ru` |
+| User | `gnkmed_ru` |
 
 Локально: `gnkmed_local` / `gnkmed_local`, БД `gnkmed_ru_db` (см. `.local/db.env`).
 
