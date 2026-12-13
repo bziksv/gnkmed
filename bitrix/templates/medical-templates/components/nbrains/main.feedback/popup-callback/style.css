@@ -55,6 +55,12 @@
     width: 100%;
     padding: 10px;
 }
+
+.mfeedback-p .mf-name textarea{
+    min-height: 72px;
+    max-height: 120px;
+    resize: vertical;
+}
 .subscribe__btn{
     cursor: pointer;
 }
@@ -64,5 +70,23 @@
     font-size: 22px;
     font-weight: bold;
     padding: 30px 25px 50px;
+}
+
+.mf-captcha-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mf-captcha img{
+    display: block;
+    flex: 0 0 auto;
+    border: 1px solid #E5E5E5;
+    background: #fff;
+}
+.mfeedback-p .mf-captcha input[type="text"],
+.mfeedback .mf-captcha input[type="text"]{
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
 }
 

@@ -1,0 +1,49 @@
+.bx-captcha-row{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bx-captcha-row .bx-captcha{
+	margin: 0;
+	flex: 0 0 auto;
+}
+.bx-captcha-row .bx-captcha img{
+	display: block;
+	border: 1px solid #CCD5DB;
+	background: #fff;
+}
+.bx-captcha-row .bx-authform-input-container{
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.bx-captcha-row .bx-authform-input-container input[type="text"]{
+	height: 48px;
+	box-sizing: border-box;
+}
+
+.bx-authform .subscribe__btn{
+	display: inline-block;
+	cursor: pointer;
+	border: none;
+	border-radius: 5px;
+	background-color: #66b3d4;
+	color: #fff;
+	font-size: 18px;
+	padding: 15px 20px;
+	text-align: center;
+	margin: 10px 0;
+}
+
+.bx-authform-link-container{
+	margin-bottom: 20px;
+}
+.bx-authform-link-container a{
+	color: #66b3d4;
+	font-weight: 700;
+	letter-spacing: -.03em;
+	line-height: 1.2;
+	text-decoration: none;
+}
+.bx-authform-link-container a:hover{
+	text-decoration: underline;
+}

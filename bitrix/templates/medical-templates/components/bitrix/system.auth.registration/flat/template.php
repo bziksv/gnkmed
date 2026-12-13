@@ -133,9 +133,11 @@ $APPLICATION->IncludeComponent(
 			<div class="bx-authform-label-container">
 				<span class="bx-authform-starrequired">*</span><?=GetMessage("CAPTCHA_REGF_PROMT")?>
 			</div>
-			<div class="bx-captcha"><img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult["CAPTCHA_CODE"]?>" width="240" height="50" alt="CAPTCHA" /></div>
-			<div class="bx-authform-input-container">
-				<input type="text" name="captcha_word" maxlength="50" value="" autocomplete="off"/>
+			<div class="bx-captcha-row">
+				<div class="bx-captcha"><img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult["CAPTCHA_CODE"]?>" width="200" height="48" alt="CAPTCHA" /></div>
+				<div class="bx-authform-input-container">
+					<input type="text" name="captcha_word" maxlength="5" value="" autocomplete="off" inputmode="numeric" pattern="[0-9]{5}" placeholder="Код"/>
+				</div>
 			</div>
 		</div>
 

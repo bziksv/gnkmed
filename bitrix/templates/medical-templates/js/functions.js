@@ -157,6 +157,37 @@ $(function() {
 		}
 	};
 
+	window.normalizeCaptchaInput = function(value) {
+		return String(value || '').replace(/\D+/g, '').slice(0, 5);
+	};
+
+	$(document).on('input', 'input[name="captcha_word"]', function () {
+		var cleaned = window.normalizeCaptchaInput(this.value);
+		if (this.value !== cleaned) {
+			this.value = cleaned;
+		}
+	});
+
+	window.validateFormCaptcha = function(formEl, onError) {
+		var $form = $(formEl);
+		var $input = $form.find('[name="captcha_word"]');
+		var value;
+		if (!$input.length) {
+			return true;
+		}
+		value = window.normalizeCaptchaInput($input.val());
+		$input.val(value);
+		if (/^\d{5}$/.test(value)) {
+			return true;
+		}
+		if (typeof onError === 'function') {
+			onError(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+		} else if (typeof alertify !== 'undefined') {
+			alertify.error(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+		}
+		return false;
+	};
+
 	window.validateCallbackConsent = function() {
 		var $checkbox = $('#callback-consent');
 		var $error = $('#callback .mf-consent-error');
@@ -211,7 +242,21 @@ $(function() {
 		var $form = $(this);
 		window.ensureBitrixSessid($form);
 
+		if (!window.validateFormCaptcha(this)) {
+			e.preventDefault();
+			return false;
+		}
+
 		if (!window.validateCallbackConsent()) {
+			e.preventDefault();
+			return false;
+		}
+	});
+
+	$(document).on('submit', '.mfeedback form', function(e) {
+		var $form = $(this);
+		window.ensureBitrixSessid($form);
+		if (!window.validateFormCaptcha(this)) {
 			e.preventDefault();
 			return false;
 		}

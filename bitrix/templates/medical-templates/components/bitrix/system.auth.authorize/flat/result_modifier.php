@@ -1,3 +1,9 @@
-<?php if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
+	die();
+}
 
-$arResult["CAPTCHA_CODE"] = false;
+if (empty($arResult['CAPTCHA_CODE'])) {
+	global $APPLICATION;
+	$arResult['CAPTCHA_CODE'] = $APPLICATION->CaptchaGetCode();
+}

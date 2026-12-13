@@ -1282,6 +1282,26 @@ span.bx-authform-starrequired{
 .bx-authform-formgroup-container .bx-captcha{
     margin-bottom: 10px;
 }
+.bx-captcha-row,
+.oftal-order-captcha-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bx-captcha-row .bx-captcha,
+.oftal-order-captcha-row img{
+    margin: 0;
+    flex: 0 0 auto;
+    display: block;
+    border: 1px solid #CCD5DB;
+    background: #fff;
+}
+.bx-captcha-row .bx-authform-input-container,
+.oftal-order-captcha-row .form-control{
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
 .bx-authform-link-container,
 .bx-authform-description-container{
     padding-bottom: 10px;

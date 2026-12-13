@@ -16,7 +16,12 @@ if(!defined("B_PROLOG_INCLUDED")||B_PROLOG_INCLUDED!==true)die();
 $hashParams = $arParams;
 unset($hashParams['ROI_VISIT']);
 $arResult["PARAMS_HASH"] = md5(serialize($hashParams).$this->GetTemplateName());
-$arParams["USE_CAPTCHA"] = "N";
+global $USER;
+$arParams["USE_CAPTCHA"] = (($arParams["USE_CAPTCHA"] ?? "N") === "Y") ? "Y" : "N";
+$useCaptcha = ($arParams["USE_CAPTCHA"] === "Y") && !(is_object($USER) && $USER->IsAuthorized());
+$arResult["USE_CAPTCHA"] = $useCaptcha ? "Y" : "N";
+$arResult["CAPTCHA_CODE"] = $useCaptcha ? $APPLICATION->CaptchaGetCode() : "";
+$arResult["capCode"] = $arResult["CAPTCHA_CODE"];
 
 $arParams["EVENT_NAME"] = trim($arParams["EVENT_NAME"]);
 if($arParams["EVENT_NAME"] == '')
@@ -55,14 +60,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["submit"] <> '')
 			}
 		}
 
-		if($arParams["USE_CAPTCHA"] == "Y")
+		if($useCaptcha)
 		{
-			$captchaSid = $_POST['captcha_sid'] ?? '';
-			$captchaWord = $_POST['captcha_word'] ?? '';
-			if (!$APPLICATION->CaptchaCheckCode($captchaWord, $captchaSid))
-			{
-				$arResult["ERROR_MESSAGE"][] = GetMessage("MF_CAPTCHA_WRONG");
-			}
+			$captchaWord = trim((string)($_POST["captcha_word"] ?? ""));
+			$captchaSid = trim((string)($_POST["captcha_sid"] ?? ""));
+			if($captchaWord === "" || $captchaSid === "" || !$APPLICATION->CaptchaCheckCode($captchaWord, $captchaSid))
+				$arResult["ERROR_MESSAGE"][] = 'Неверный код с картинки';
 		}
 
 		if(empty($arResult["ERROR_MESSAGE"])){
@@ -130,6 +133,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["submit"] <> '')
 		foreach($arPropertyField as $field){
 			$arResult[$field['CODE']] = trim(strip_tags($_POST[$field['CODE']]));
 		}
+		if($useCaptcha)
+		{
+			$arResult["CAPTCHA_CODE"] = $APPLICATION->CaptchaGetCode();
+			$arResult["capCode"] = $arResult["CAPTCHA_CODE"];
+		}
 	}
 	else
 		$arResult["ERROR_MESSAGE"][] = GetMessage("MF_SESS_EXP");
@@ -139,9 +147,5 @@ elseif($_REQUEST["success"] == $arResult["PARAMS_HASH"])
 	$arResult["OK_MESSAGE"] = $arParams["OK_TEXT"];
 }
 $arResult['USER_FIELD'] = $arPropertyField;
-
-
-if($arParams["USE_CAPTCHA"] == "Y")
-	$arResult["capCode"] =  htmlspecialcharsbx($APPLICATION->CaptchaGetCode());
 
 $this->IncludeComponentTemplate();

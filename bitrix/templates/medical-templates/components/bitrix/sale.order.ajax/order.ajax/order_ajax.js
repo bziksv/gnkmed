@@ -336,6 +336,12 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				result = res.order;
 				this.result.SHOW_AUTH = result.SHOW_AUTH;
 				this.result.AUTH = result.AUTH;
+				if (result.OFTAL_CAPTCHA)
+				{
+					this.result.OFTAL_CAPTCHA = result.OFTAL_CAPTCHA;
+					this.refreshGuestCaptcha();
+				}
+
 
 				if (this.result.SHOW_AUTH)
 				{
@@ -1716,6 +1722,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				return BX.PreventDefault(event);
 			}
 			this.hideCustomConsentError();
+
+			if (!this.isGuestCaptchaFilled())
+			{
+				this.showGuestCaptchaError();
+				return BX.PreventDefault(event);
+			}
+
 
 			if (this.isValidForm())
 			{
@@ -6498,6 +6511,119 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				this.editFadePropsBlock();
 
 			this.initialized.props = true;
+			this.appendGuestCaptcha(this.propsBlockNode ? this.propsBlockNode.querySelector('.bx-soa-section-content') : null);
+		},
+
+		appendGuestCaptcha: function(propsContent)
+		{
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var wrap, sid, img, input;
+
+			if (!propsContent || captcha.REQUIRED !== 'Y' || !captcha.SID)
+			{
+				return;
+			}
+			if (propsContent.querySelector('[name="captcha_word"]'))
+			{
+				this.refreshGuestCaptcha();
+				return;
+			}
+
+			img = BX.create('IMG', {
+				props: {
+					src: '/bitrix/tools/captcha.php?captcha_sid=' + captcha.SID,
+					width: 200,
+					height: 48,
+					alt: 'Код с картинки'
+				}
+			});
+			input = BX.create('INPUT', {
+				attrs: {autocomplete: 'off', inputmode: 'numeric', pattern: '[0-9]{5}'},
+				props: {
+					type: 'text',
+					name: 'captcha_word',
+					className: 'form-control',
+					maxLength: 5,
+					placeholder: 'Код'
+				}
+			});
+			wrap = BX.create('DIV', {
+				props: {className: 'bx-soa-customer-field oftal-order-captcha', id: 'oftal-order-captcha'},
+				children: [
+					BX.create('LABEL', {
+						props: {className: 'bx-soa-custom-label'},
+						html: 'Код с картинки <span class="bx-authform-starrequired">*</span>'
+					}),
+					sid = BX.create('INPUT', {
+						props: {type: 'hidden', name: 'captcha_sid', value: captcha.SID}
+					}),
+					BX.create('DIV', {
+						props: {className: 'oftal-order-captcha-row'},
+						children: [img, input]
+					}),
+					BX.create('DIV', {
+						props: {className: 'oftal-order-captcha-error', id: 'oftal-order-captcha-error'},
+						style: {display: 'none', color: '#a94442', marginTop: '8px'},
+						text: 'Введите код с картинки'
+					})
+				]
+			});
+			propsContent.appendChild(wrap);
+		},
+
+		refreshGuestCaptcha: function()
+		{
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var form = BX('bx-soa-order-form');
+			var sidInput, img;
+
+			if (!form || captcha.REQUIRED !== 'Y' || !captcha.SID)
+			{
+				return;
+			}
+			sidInput = form.querySelector('input[name="captcha_sid"]');
+			img = form.querySelector('.oftal-order-captcha img');
+			if (sidInput)
+			{
+				sidInput.value = captcha.SID;
+			}
+			if (img)
+			{
+				img.src = '/bitrix/tools/captcha.php?captcha_sid=' + captcha.SID;
+			}
+		},
+
+		isGuestCaptchaFilled: function()
+		{
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var form = BX('bx-soa-order-form');
+			var input;
+
+			if (captcha.REQUIRED !== 'Y')
+			{
+				return true;
+			}
+			input = form ? form.querySelector('input[name="captcha_word"]') : null;
+			return !!(input && /^\d{5}$/.test(String(input.value || '').replace(/\D+/g, '')));
+		},
+
+		showGuestCaptchaError: function()
+		{
+			var errorNode = BX('oftal-order-captcha-error');
+			var wrap = BX('oftal-order-captcha');
+
+			if (errorNode)
+			{
+				errorNode.style.display = 'block';
+			}
+			if (wrap)
+			{
+				this.animateScrollTo(wrap, 800, 50);
+			}
+			if (typeof alertify !== 'undefined')
+			{
+				alertify.error('Введите код с картинки');
+			}
 		},
 
 		editActivePropsBlock: function(activeNodeMode)
@@ -6546,6 +6672,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				showPropMap && this.editPropsMap(propsNode);
 				this.editPropsComment(propsNode);
 				propsContent.appendChild(propsNode);
+				this.appendGuestCaptcha(propsContent);
 				this.getBlockFooter(propsContent);
 
 				if (this.propsBlockNode.getAttribute('data-visited') === 'true')

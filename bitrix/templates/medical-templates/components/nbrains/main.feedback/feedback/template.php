@@ -57,26 +57,18 @@ if(strlen($arResult["OK_MESSAGE"]) > 0):?>
 					<span class="mf-req">*</span>
 				<?endif?>
 			</div>
-			<textarea name="<?=$field['CODE']?>" rows="10"><?=$arResult[$field['CODE']]?></textarea>
+			<textarea name="<?=$field['CODE']?>" rows="4"><?=$arResult[$field['CODE']]?></textarea>
 		</div>
 		<? endif; ?>
 
 	<? endforeach; ?>
 
-    <?if($arParams["USE_CAPTCHA"] == "Y"):?>
-        <div class="mf-name mf-captcha">
-            <div class="mf-text"><?=GetMessage("MFT_CAPTCHA")?></div>
-            <input type="hidden" name="captcha_sid" value="<?=htmlspecialcharsbx($arResult["capCode"])?>">
-            <img src="/bitrix/tools/captcha.php?captcha_sid=<?=htmlspecialcharsbx($arResult["capCode"])?>" width="180" height="40" alt="CAPTCHA">
-            <div class="mf-text"><?=GetMessage("MFT_CAPTCHA_CODE")?><span class="mf-req">*</span></div>
-            <input type="text" name="captcha_word" maxlength="50" value="" autocomplete="off">
-        </div>
-    <?endif;?>
+	<?php include $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH . '/include/form_captcha.php'; ?>
 
-	<div class="mf-name">
+	<div class="mf-name" id="feedback-consent-wrap">
 <div>
 	<label style="color: #66797f;">
-		<input type="checkbox" required>
+		<input type="checkbox" id="feedback-consent" name="feedback-consent">
 		<span>Нажимая на эту кнопку, я даю свое <a target="_blank" href="<?=htmlspecialcharsbx(gnkmedLegalUrl('consent'))?>">согласие на обработку персональных данных</a> и соглашаюсь с условиями <a target="_blank" href="<?=htmlspecialcharsbx(gnkmedLegalUrl('policy'))?>">политики обработки персональных данных</a>.</span>
 	</label>
 </div>

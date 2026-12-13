@@ -11,6 +11,12 @@ span.mf-req {color:red;}
     width: 100%;
     padding: 10px;
 }
+
+.mfeedback .mf-name textarea{
+    min-height: 88px;
+    max-height: 140px;
+    resize: vertical;
+}
 .subscribe__btn{
     cursor: pointer;
 }
@@ -19,5 +25,28 @@ span.mf-req {color:red;}
     color: #66b3d4;
     font-size: 22px;
     font-weight: bold;
+}
+
+.mf-captcha-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mf-captcha img{
+    display: block;
+    flex: 0 0 auto;
+    border: 1px solid #E5E5E5;
+    background: #fff;
+}
+.mfeedback-p .mf-captcha input[type="text"],
+.mfeedback .mf-captcha input[type="text"]{
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+.schemes_3 .mfeedback,
+.schemes_3 .mfeedback .mf-text,
+.schemes_3 .mfeedback label{
+    color: #fff;
 }
 

@@ -6,12 +6,15 @@ define("NOT_CHECK_PERMISSIONS", true);
 $HTTP_ACCEPT_ENCODING = "";
 $_SERVER["HTTP_ACCEPT_ENCODING"] = "";
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+require_once $_SERVER["DOCUMENT_ROOT"]."/local/php_interface/include/s4_captcha_flat.php";
 
-$cpt = new CCaptcha();
+$cpt = new S4CaptchaFlat();
 
-// Readable digits: wider canvas, absolute X step ~ glyph width, no noise/wave.
-$cpt->SetImageSize(240, 50);
-$cpt->SetTextWriting(0, 0, 14, 42, 48, 20);
+// Ровные цифры: нормальный шрифт, одна линия, без шума/волны.
+$cpt->SetImageSize(200, 48);
+$cpt->SetTTFFontsPath("/bitrix/fonts");
+$cpt->SetTTFFonts(array("opensans-bold.ttf"));
+$cpt->SetTextWriting(0, 0, 16, 32, 32, 24);
 $cpt->SetCodeChars(array('2','3','4','5','6','7','8','9'));
 $cpt->SetWaveTransformation(false);
 $cpt->SetLinesNumber(0);

@@ -2,7 +2,9 @@
 // Readable digit-only CAPTCHA (drawing size/spacing also forced in bitrix/tools/captcha.php).
 if (
 	COption::GetOptionString("main", "CAPTCHA_letters", "") !== "23456789"
-	|| (int)COption::GetOptionString("main", "CAPTCHA_textDistance_1", "0") < 40
+	|| (int)COption::GetOptionString("main", "CAPTCHA_textDistance_1", "0") !== 32
+	|| (int)COption::GetOptionString("main", "CAPTCHA_textDistance_2", "0") !== 32
+	|| (int)COption::GetOptionString("main", "CAPTCHA_textFontSize", "0") !== 22
 ) {
 	COption::SetOptionString("main", "CAPTCHA_letters", "23456789");
 	COption::SetOptionString("main", "CAPTCHA_bWaveTransformation", "N");
@@ -11,10 +13,11 @@ if (
 	COption::SetOptionString("main", "CAPTCHA_numLines", "0");
 	COption::SetOptionString("main", "CAPTCHA_textAngel_1", "0");
 	COption::SetOptionString("main", "CAPTCHA_textAngel_2", "0");
-	COption::SetOptionString("main", "CAPTCHA_textDistance_1", "40");
-	COption::SetOptionString("main", "CAPTCHA_textDistance_2", "46");
-	COption::SetOptionString("main", "CAPTCHA_textFontSize", "20");
-	COption::SetOptionString("main", "CAPTCHA_textStartX", "12");
+	COption::SetOptionString("main", "CAPTCHA_textDistance_1", "32");
+	COption::SetOptionString("main", "CAPTCHA_textDistance_2", "32");
+	COption::SetOptionString("main", "CAPTCHA_textFontSize", "22");
+	COption::SetOptionString("main", "CAPTCHA_textStartX", "16");
+	COption::SetOptionString("main", "CAPTCHA_arTTFFiles", "opensans-bold.ttf");
 	COption::SetOptionString("main", "CAPTCHA_transparentTextPercent", "0");
 	COption::SetOptionString("main", "CAPTCHA_presets", "0");
 }
@@ -121,14 +124,14 @@ function gnkmedDisableCompositeForForms()
 
 function gnkmedDisableCaptcha()
 {
-	// Registration form must show digit CAPTCHA (template renders when option is Y).
+	// Guest public forms: registration + password restore always show digit CAPTCHA.
 	if (COption::GetOptionString("main", "captcha_registration", "N") !== "Y")
 	{
 		COption::SetOptionString("main", "captcha_registration", "Y");
 	}
-	if (COption::GetOptionString("main", "captcha_restoring_password", "N") !== "N")
+	if (COption::GetOptionString("main", "captcha_restoring_password", "N") !== "Y")
 	{
-		COption::SetOptionString("main", "captcha_restoring_password", "N");
+		COption::SetOptionString("main", "captcha_restoring_password", "Y");
 	}
 
 	if (COption::GetOptionString("main", "gnkmed_forum_captcha_disabled", "N") !== "Y")
@@ -146,20 +149,16 @@ function gnkmedDisableCaptcha()
 		}
 		COption::SetOptionString("main", "gnkmed_forum_captcha_disabled", "Y");
 	}
-
-	$kernelSession = \Bitrix\Main\Application::getInstance()->getKernelSession();
-	unset($kernelSession["BX_LOGIN_NEED_CAPTCHA"]);
 }
 
 function gnkmedDisableLoginCaptcha(&$arParams)
 {
+	// Login CAPTCHA is enforced by s4LoginCaptchaGuard + authorize result_modifier.
+	// Keep LOGIN_ATTEMPTS from blocking legitimate retries after a failed attempt.
 	if (empty($arParams["LOGIN"]))
 	{
 		return;
 	}
-
-	$kernelSession = \Bitrix\Main\Application::getInstance()->getKernelSession();
-	unset($kernelSession["BX_LOGIN_NEED_CAPTCHA"]);
 
 	$rsUser = CUser::GetList(
 		"LOGIN",
@@ -842,6 +841,13 @@ function BeforeIndexHandler($arFields)
 // S4: капча на прямой заход /catalog|/product|/search (порт vilmed vm_catalog_gate)
 if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_catalog_gate.php')) {
 	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_catalog_gate.php';
+}
+
+if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_form_captcha.php')) {
+	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_form_captcha.php';
+	s4OrderCaptchaGuard();
+	s4LoginCaptchaGuard();
+	AddEventHandler('sale', 'OnSaleComponentOrderJsData', 's4OrderCaptchaJsData');
 }
 
 
